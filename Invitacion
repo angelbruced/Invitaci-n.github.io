@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡El Cumpleaños de Lucía!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #2c1a4d, #5d3a8e); /* Colores de Enredados */
+            color: white;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* Contenedor de Linternas Flotantes */
+        .lantern-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .lantern {
+            position: absolute;
+            bottom: -50px;
+            width: 30px;
+            height: 40px;
+            background: rgba(255, 200, 50, 0.8);
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(255, 220, 100, 0.9);
+            animation: float Up 10s infinite ease-in;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* Estilo de la Invitación */
+        .card {
+            position: relative;
+            z-index: 10;
+            padding: 40px 20px;
+            max-width: 500px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ffd700;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ffd700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .details {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px 30px;
+            background: #ffd700;
+            color: #2c1a4d;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background: #fff;
+        }
+
+        .qr-code {
+            margin-top: 20px;
+            padding: 10px;
+            background: white;
+            display: inline-block;
+            border-radius: 10px;
+        }
+
+        .qr-code img {
+            width: 150px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="lantern-container" id="lanterns"></div>
+
+    <div class="card">
+        <h1>¡ nombre cumple VX años!</h1>
+        <p class="details">"He pasado 18 años mirando por la ventana... ¡pero hoy es momento de celebrar!"</p>
+        
+        <div class="info-box">
+            <p><strong>Día:</strong> Sábado, 24 de Mayo</p>
+            <p><strong>Hora:</strong> 16:00 hrs</p>
+            <p><strong>Lugar:</strong> El Jardín de los Sueños</p>
+        </div>
+
+        <p>Acompañanos a ver las linternas flotar:</p>
+        
+        <a href="https://maps.app.goo.gl/qV2L6B5Yp8S7vR2B9" target="_blank" class="btn">📍 Ver Ubicación</a>
+        <br>
+        <a href="https://wa.me/123456789?text=¡He visto la luz! Confirmo mi asistencia al cumple de Lucía" class="btn">✨ Confirmar Asistencia</a>
+
+        <div class="qr-code">
+            <p style="color: black; margin: 5px 0; font-size: 0.8rem;">Escanea para llegar</p>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.app.goo.gl/qV2L6B5Yp8S7vR2B9" alt="QR Ubicación">
+        </div>
+    </div>
+
+    <script>
+        // Crear linternas de forma aleatoria
+        const container = document.getElementById('lanterns');
+        for (let i = 0; i < 20; i++) {
+            const lantern = document.createElement('div');
+            lantern.className = 'lantern';
+            lantern.style.left = Math.random() * 100 + 'vw';
+            lantern.style.animationDelay = Math.random() * 10 + 's';
+            lantern.style.opacity = Math.random();
+            container.appendChild(lantern);
+        }
+    </script>
+</body>
+</html>
